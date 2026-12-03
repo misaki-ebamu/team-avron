@@ -92,12 +92,22 @@ export default function Project() {
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <a 
-                  href={PROJECT_DETAILS.presentationPdfUrl} 
+                  href={PROJECT_DETAILS.endOfSemesterPresentationPdfUrl} 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="inline-flex items-center space-x-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-4 py-2 rounded-xl text-sm transition-all shadow-sm"
                 >
                   <Presentation className="w-4 h-4" />
+                  <span>End-of-Sem Slides (27s)</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                </a>
+                <a 
+                  href={PROJECT_DETAILS.presentationPdfUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-4 py-2 rounded-xl text-sm transition-all shadow-sm"
+                >
+                  <Presentation className="w-4 h-4 text-teal-400" />
                   <span>Mid-Sem Slides (20s)</span>
                   <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                 </a>

@@ -70,6 +70,8 @@ export default function Gallery() {
     if (currentSrc.includes('concept_generation_hmw_pharmacy_1')) return './assets/aistudio/a_bb79a9b9.jpeg';
     if (currentSrc.includes('concept_generation_hmw_pharmacy_2')) return './assets/aistudio/b_24f9be68.jpeg';
     if (currentSrc.includes('concept_generation_hmw_pharmacy_3')) return './assets/aistudio/e_1f0d0170.jpeg';
+    if (currentSrc.includes('solution_i1_3d_isometric_cad')) return './assets/aistudio/PIR___ULTRASONIC_SENSOR_NUMBER_ONE_CONCEPT_a21e09fc.jpeg';
+    if (currentSrc.includes('concept_selection_iterative_process')) return './assets/aistudio/CONCEPT_SELECTION_d9c19e7f.jpeg';
     if (currentSrc.includes('./gallery/')) return currentSrc.replace('./gallery/', '/gallery/');
     return currentSrc;
   };
@@ -235,20 +237,20 @@ export default function Gallery() {
                 <div>
                   <div className="inline-flex items-center space-x-1.5 text-indigo-700 text-xs font-bold uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200 mb-2">
                     <Compass className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>CAD Schematics & Wearable Ergonomics</span>
+                    <span>3D CAD Models & Concept Selection</span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
-                    Assistive Device Enclosure & Raycaster Design
+                    Solution I-1 (Concept C14) CAD & Iterative Selection
                   </h3>
                 </div>
-                <div className="text-xs sm:text-sm text-amber-700 bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-xl flex items-center space-x-2">
-                  <Upload className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span><strong>Photo Upload Pending:</strong> Photos will be uploaded soon</span>
+                <div className="text-xs sm:text-sm text-indigo-700 bg-indigo-50 border border-indigo-200 px-3.5 py-1.5 rounded-xl flex items-center space-x-2">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
+                  <span><strong>Concept Selected:</strong> C14 / Solution I-1 CAD Live</span>
                 </div>
               </div>
 
               <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-                This section documents Team Avron's mechanical CAD models, optical raycaster triangulation simulations (ensuring ≥120° coverage), and ergonomic wearable harness assemblies. Authentic photos and CAD renderings are scheduled for upload. Pre-allocated documentation slots are detailed below.
+                This section showcases Team Avron's iterative concept selection workflow (from 20 concepts through Pugh screening and weighted scoring) and the 3D isometric CAD model of our top-ranked <strong>Solution I-1 (Concept C14: PIR + Ultrasonic Living-Hazard Filter)</strong> mounted in a modular IP-sealed cane-collar enclosure.
               </p>
             </motion.div>
           )}
@@ -328,19 +330,30 @@ export default function Gallery() {
                     Biomedical Engineering Design Defenses & Slide Decks
                   </h3>
                 </div>
-                <a
-                  href="./documents/TEAM_AVRON_MIDSEMESTER_PRESENTATION.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition-colors shadow-sm"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>View Mid-Semester Presentation (PDF)</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="./documents/TEAM_AVRON_END_OF_SEMESTER_PRESENTATION.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition-colors shadow-sm"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>End-of-Semester Deck (27 Slides PDF)</span>
+                  </a>
+                  <a
+                    href="./documents/TEAM_AVRON_MIDSEMESTER_PRESENTATION.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center space-x-2 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition-colors"
+                  >
+                    <FileText className="w-4 h-4 text-purple-600" />
+                    <span>Mid-Semester Deck (20 Slides PDF)</span>
+                  </a>
+                </div>
               </div>
 
               <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-                Documentation of Team Avron's formal defenses before project supervisors Dr. Robert Ssekitoleko and Ms. Nalwoga Racheal at Makerere University. The official 20-slide Mid-Semester Presentation deck is available for review, and defense event photographs will be uploaded here soon.
+                Documentation of Team Avron's formal defenses before project supervisors Dr. Robert Ssekitoleko and Ms. Nalwoga Racheal at Makerere University. Both the 27-slide End-of-Semester Presentation deck (Concept C14 / Solution I-1) and the 20-slide Mid-Semester Presentation deck are available for review, and defense event photographs will be uploaded here soon.
               </p>
             </motion.div>
           )}
@@ -508,7 +521,7 @@ export default function Gallery() {
                           className="w-full inline-flex items-center justify-center space-x-2 px-3 py-2 text-xs font-semibold rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 transition-colors"
                         >
                           <FileText className="w-3.5 h-3.5 text-purple-600" />
-                          <span>View Official Presentation Deck (PDF)</span>
+                          <span>{img.documentLabel ? img.documentLabel.replace('Open ', 'View ') : 'View Official Presentation Deck (PDF)'}</span>
                         </a>
                       )}
 
@@ -656,7 +669,7 @@ export default function Gallery() {
                       className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm transition-colors shadow-md"
                     >
                       <FileText className="w-4 h-4" />
-                      <span>Open Mid-Semester Presentation PDF (20 Slides)</span>
+                      <span>{selectedImg.documentLabel || 'Open Official Presentation PDF'}</span>
                       <ExternalLink className="w-3.5 h-3.5 ml-1" />
                     </a>
                   </div>

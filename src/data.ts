@@ -97,6 +97,7 @@ export const PROJECT_DETAILS = {
   top10NeedsPdfUrl: "./documents/TEAM_AVRON_TOP_10_NEEDS.pdf",
   needs100PdfUrl: "./documents/TEAM_AVRON_100_NEEDS_ASSESSMENT.pdf",
   presentationPdfUrl: "./documents/TEAM_AVRON_MIDSEMESTER_PRESENTATION.pdf",
+  endOfSemesterPresentationPdfUrl: "./documents/TEAM_AVRON_END_OF_SEMESTER_PRESENTATION.pdf",
   objectives: [
     "Quantify and document environmental hazards and navigation barriers faced by visually impaired individuals in low-resource outdoor settings.",
     "Design and develop a multi-sensor obstacle detection system sensing objects from 0.3 m to 3.0 m across a ≥120° horizontal field from knee to head level.",
@@ -239,7 +240,7 @@ export interface ResourceItem {
   id: string;
   title: string;
   type: 'document' | 'link' | 'presentation' | 'image';
-  category: 'Official Reports' | 'Needs Assessment' | 'Engineering Criteria' | 'Protocols & Research';
+  category: 'Official Reports' | 'Needs Assessment' | 'Concept Selection' | 'Engineering Criteria' | 'Presentations' | 'Protocols & Research';
   date: string;
   description: string;
   fileUrl?: string;
@@ -345,15 +346,93 @@ export const RESOURCES: ResourceItem[] = [
     description: "Standardized evaluation protocol with 7–10 participants with visual impairments targeting SUS ≥ 70 and zero critical use errors."
   },
   { 
+    id: "res-20-concepts", 
+    title: "20 New Engineering Concepts (Assistive Mobility Device)", 
+    type: "document",
+    category: "Concept Selection",
+    date: "November 2026",
+    description: "Morphological concept catalog detailing 20 candidate assistive mobility architectures (C1–C20) across four functional groups: Wearable & Body-Mounted (C1–C7), Cane- & Aid-Integrated (C8–C10), Sensing & Detection Innovations (C11–C15), and Power, Usability & Low-Resource Adaptations (C16–C20).",
+    fileUrl: "./documents/TEAM_AVRON_20_CONCEPTS.pdf",
+    downloadName: "TEAM_AVRON_20_CONCEPTS.pdf",
+    badge: "20 CONCEPTS CATALOG",
+    pages: "3 Pages",
+    fileSize: "113 KB"
+  },
+  { 
+    id: "res-screening-criteria", 
+    title: "20 Concept Screening Criteria", 
+    type: "document",
+    category: "Concept Selection",
+    date: "November 2026",
+    description: "Structured 20-point evaluation rubric across Core Performance & Sensing (≥90% detection, 0.3–3 m range, >120° FOV, <300 ms latency), Human Factors & Usability, Power, Durability & Safety (IP54–IP65, 8–12+ hr battery), and Low-Resource Viability (BOM cost, local parts, field repairability).",
+    fileUrl: "./documents/TEAM_AVRON_CONCEPT_SCREENING_CRITERIA.pdf",
+    downloadName: "TEAM_AVRON_CONCEPT_SCREENING_CRITERIA.pdf",
+    badge: "SCREENING CRITERIA",
+    pages: "2 Pages",
+    fileSize: "115 KB"
+  },
+  { 
+    id: "res-pugh-matrix", 
+    title: "Pugh Screening Matrix: 20 Engineering Concepts", 
+    type: "document",
+    category: "Concept Selection",
+    date: "November 2026",
+    description: "Two-batch Pugh screening evaluation comparing all 20 concepts against baseline C11 (Dual-Frequency Ultrasonic Cross-Check) across 20 criteria. Achieves 60% elimination, shortlisting the Top 8 concepts (C8 +10, C14 +7, C20/C13/C19 +6, C5/C12 +5, C4 +4) and defining hybrid system options.",
+    fileUrl: "./documents/TEAM_AVRON_PUGH_MATRIX.pdf",
+    downloadName: "TEAM_AVRON_PUGH_MATRIX.pdf",
+    badge: "PUGH SCREENING (20 → 8)",
+    pages: "4 Pages",
+    fileSize: "137 KB"
+  },
+  { 
+    id: "res-scoring-matrix", 
+    title: "Weighted Decision Scoring Matrix (Combined View)", 
+    type: "document",
+    category: "Concept Selection",
+    date: "November 2026",
+    description: "Weighted evaluation (1–5 scale across 8 weighted categories totaling 100%) comparing all 8 shortlisted concepts side-by-side. Identifies Concept 14 (PIR + Ultrasonic Living-Hazard Filter) as the #1 performer (4.05/5.00) alongside runners-up C13, C12, and C4 (3.95/5.00), recommending the C8+C14/C13+C19+C20 Cane-Mounted Hybrid.",
+    fileUrl: "./documents/TEAM_AVRON_SCORING_MATRIX.pdf",
+    downloadName: "TEAM_AVRON_SCORING_MATRIX.pdf",
+    badge: "WEIGHTED SCORING MATRIX",
+    pages: "4 Pages",
+    fileSize: "116 KB"
+  },
+  { 
+    id: "res-scoring-matrix-split", 
+    title: "Weighted Decision Scoring Matrix (Tables 2a & 2b)", 
+    type: "document",
+    category: "Concept Selection",
+    date: "November 2026",
+    description: "Formatted two-table edition (Table 2a: C8, C14, C20, C13; Table 2b: C19, C5, C12, C4) presenting raw scores, weighted subtotals, final rankings, and the integrated prototype recommendation for print and detailed review.",
+    fileUrl: "./documents/TEAM_AVRON_SCORING_MATRIX_SPLIT_TABLES.pdf",
+    downloadName: "TEAM_AVRON_SCORING_MATRIX_SPLIT_TABLES.pdf",
+    badge: "SCORING TABLES (2A & 2B)",
+    pages: "5 Pages",
+    fileSize: "117 KB"
+  },
+  { 
+    id: "res-end-sem-deck", 
+    title: "End-of-Semester Presentation Deck", 
+    type: "presentation",
+    category: "Presentations",
+    date: "December 2026",
+    description: "Official 27-slide End-of-Semester Presentation for Biomedical Engineering Design 1 at Makerere University. Covers the 100-to-3 needs screening funnel, 20 candidate concepts, Pugh & Weighted Scoring selection of Concept C14 / Solution I-1, 3D isometric CAD, preliminary BOM (~UGX 101k / $27), functional block diagram, analytical calculations, and Phase 2 risk mitigations.",
+    fileUrl: "./documents/TEAM_AVRON_END_OF_SEMESTER_PRESENTATION.pdf",
+    downloadName: "TEAM_AVRON_END_OF_SEMESTER_PRESENTATION.pdf",
+    badge: "END-OF-SEMESTER DECK",
+    pages: "27 Slides",
+    fileSize: "873 KB"
+  },
+  { 
     id: "res-deck", 
     title: "Mid-Semester Presentation Deck", 
     type: "presentation",
-    category: "Protocols & Research",
+    category: "Presentations",
     date: "16 October 2026",
     description: "Official 20-slide Mid-Semester Presentation for Biomedical Engineering Design 1 delivered to faculty supervisors Dr. Robert Ssekitoleko and Ms. Nalwoga Racheal at Makerere University. Details clinical fieldwork, the 100-to-3 needs screening funnel (Regulatory, Technical Feasibility, Stanford 2x2, MAUT weighted matrix), and the validation roadmap for assistive obstacle detection.",
     fileUrl: "./documents/TEAM_AVRON_MIDSEMESTER_PRESENTATION.pdf",
     downloadName: "TEAM_AVRON_MIDSEMESTER_PRESENTATION.pdf",
-    badge: "OFFICIAL PRESENTATION DECK",
+    badge: "MID-SEMESTER DECK",
     pages: "20 Slides",
     fileSize: "787 KB"
   }
@@ -371,6 +450,7 @@ export interface GalleryItem {
   attendees?: string;
   isPlaceholder?: boolean;
   documentUrl?: string;
+  documentLabel?: string;
 }
 
 export const GALLERY: GalleryItem[] = [
@@ -564,15 +644,25 @@ export const GALLERY: GalleryItem[] = [
   },
   {
     id: "gallery-design-cad-enclosure",
-    url: "",
+    url: "./gallery/solution_i1_3d_isometric_cad.jpeg",
     category: "Design",
-    title: "Wearable Ergonomic Enclosure & 3D CAD Modeling",
-    date: "October – November 2026",
-    badge: "CAD Schematics • Slot Reserved",
-    location: "MakCHS Design Cube / CAD Studio",
-    attendees: "Team Avron Design Leads",
-    description: "3D CAD dimensional models, chest/torso wearable ergonomics, modular sensor brackets, and weatherproof housing schematics targeting IP54 ingress protection.",
-    isPlaceholder: true
+    title: "3D Isometric CAD — Solution I-1 (Concept C14: PIR + Ultrasonic)",
+    date: "November – December 2026",
+    badge: "Selected Design (4.05 / 5.00)",
+    location: "CAD Studio, Makerere University",
+    attendees: "EBAMU MISAKI",
+    description: "3D isometric CAD model of Team Avron's winning Solution I-1 architecture: integrating Concept C14 (HC-SR04 Ultrasonic + Wide-Angle PIR Living-Hazard Filter), C8 Snap-On Cane Collar, C20 3D-Printed IP54+ Gasket-Sealed Modular Shell, ESP32 MCU, Coin ERM haptic actuator, and Li-Ion 603048 battery (~102 g, ~UGX 101k BOM)."
+  },
+  {
+    id: "gallery-design-concept-selection-funnel",
+    url: "./gallery/concept_selection_iterative_process.jpeg",
+    category: "Design",
+    title: "Iterative Process of Concept Selection",
+    date: "November 2026",
+    badge: "20 Concepts → Final Build",
+    location: "Makerere University College of Health Sciences",
+    attendees: "Team Avron (Ebamu Misaki, Angel Ruth Nassanga, Mercy Nabusiita, Hope Jibril Tusubila)",
+    description: "Systematic biomedical engineering concept selection pipeline moving from quantitative design constraints through Concept Generation (20 morphological concepts C1–C20), Pugh Concept Screening (20 → 8 shortlisted concepts), Weighted Decision Concept Scoring (selecting C14 at 4.05/5.00), and upcoming Concept Testing."
   },
   {
     id: "gallery-design-sensor-optics",
@@ -635,6 +725,20 @@ export const GALLERY: GalleryItem[] = [
     isPlaceholder: true
   },
   {
+    id: "gallery-presentation-end-of-semester-defense",
+    url: "",
+    category: "Presentations",
+    title: "End-of-Semester Presentation Deck – Biomedical Engineering Design 1",
+    date: "December 2026",
+    badge: "End-of-Semester Defense • Official Deck",
+    location: "Makerere University College of Health Sciences",
+    attendees: "Supervisors: Dr. Robert Ssekitoleko & Ms. Nalwoga Racheal; Team Avron",
+    description: "Official 27-slide End-of-Semester Presentation covering clinical needs screening (100 to 3), 20 candidate concepts, Pugh & Weighted Scoring selection of Concept C14 / Solution I-1, 3D isometric CAD, preliminary BOM (~UGX 101k), functional block diagram, and Phase 2 validation roadmap.",
+    documentUrl: "./documents/TEAM_AVRON_END_OF_SEMESTER_PRESENTATION.pdf",
+    documentLabel: "Open End-of-Semester Presentation PDF (27 Slides)",
+    isPlaceholder: true
+  },
+  {
     id: "gallery-presentation-midsemester-defense",
     url: "",
     category: "Presentations",
@@ -645,6 +749,7 @@ export const GALLERY: GalleryItem[] = [
     attendees: "Supervisors: Dr. Robert Ssekitoleko & Ms. Nalwoga Racheal; Team Avron",
     description: "Official 20-slide presentation delivered to academic supervisors detailing clinical needs-finding (100 to 3 screening funnel: Regulatory, Feasibility, Stanford 2x2, MAUT) and the engineering roadmap for assistive hazard detection.",
     documentUrl: "./documents/TEAM_AVRON_MIDSEMESTER_PRESENTATION.pdf",
+    documentLabel: "Open Mid-Semester Presentation PDF (20 Slides)",
     isPlaceholder: true
   },
   {
